@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Gift Exchange — Jakub Szczybura</title>
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Jost:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&display=swap" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-serif);
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.85;
+      font-size: 18px;
+      padding: 0 0 6rem;
+    }
+
+    .container { max-width: 660px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .post-meta {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--color-faint);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      font-weight: normal;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .lede {
+      font-size: 20px;
+      color: var(--color-muted);
+      line-height: 1.6;
+      margin-bottom: 3rem;
+      font-style: italic;
+      border-bottom: 0.5px solid var(--color-border);
+      padding-bottom: 2rem;
+    }
+
+    .section-label {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-faint);
+      margin-bottom: 0.75rem;
+      margin-top: 3.5rem;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: normal;
+      margin-bottom: 1.25rem;
+      color: var(--color-text);
+      line-height: 1.3;
+    }
+
+    h3 {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: normal;
+      font-style: italic;
+      margin: 2rem 0 1.1rem;
+      color: var(--color-text);
+      line-height: 1.3;
+    }
+
+    p { margin-bottom: 1.4rem; }
+    p:last-child { margin-bottom: 0; }
+    em { font-style: italic; }
+
+    /* Scripture block */
+    .scripture {
+      background: var(--color-accent-bg);
+      border-left: 3px solid var(--color-accent-border);
+      border-radius: 0 6px 6px 0;
+      margin: 2rem 0;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .scripture-ref {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-accent-border);
+      margin-bottom: 0.6rem;
+    }
+
+    .scripture p {
+      font-size: 17px;
+      font-style: italic;
+      color: var(--color-text);
+      line-height: 1.75;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Pull quote */
+    blockquote {
+      border-left: 2px solid var(--color-text);
+      margin: 2.5rem 0;
+      padding: 0.25rem 0 0.25rem 1.5rem;
+      font-size: 21px;
+      font-style: italic;
+      color: var(--color-text);
+      line-height: 1.45;
+    }
+
+    /* Principle / closing box */
+    .principle {
+      background: var(--color-tag-bg);
+      border-radius: 8px;
+      padding: 1.75rem 2rem;
+      margin-top: 3rem;
+    }
+    .principle .section-label { margin-top: 0; }
+    .principle p {
+      font-size: 17px;
+      line-height: 1.75;
+      margin-bottom: 1rem;
+      color: var(--color-text);
+    }
+    .principle p:last-child { margin-bottom: 0; }
+    .principle strong { font-style: italic; font-weight: normal; }
+
+    hr.divider {
+      border: none;
+      border-top: 0.5px solid var(--color-border);
+      margin: 3.5rem 0;
+    }
+
+    .tags {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 0.5px solid var(--color-border);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--font-sans);
+    }
+
+    .tag {
+      font-size: 12px;
+      color: var(--color-muted);
+      background: var(--color-tag-bg);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .footnote {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--color-faint);
+      font-style: italic;
+      margin-bottom: 2.5rem;
+    }
+
+    footer {
+      margin-top: 5rem;
+      padding-top: 2rem;
+      border-top: 0.5px solid var(--color-border);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--color-faint);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    footer a { color: var(--color-muted); text-decoration: none; }
+    footer a:hover { color: var(--color-text); }
+  </style>
+</head>
+<body>
+<script src="/nav.js"></script>
+<div class="container article">
+
+  <div class="post-meta">Faith &amp; Reflection &nbsp;·&nbsp; Sermon &nbsp;·&nbsp; Christmas 2026</div>
+
+  <h1>The Gift Exchange</h1>
+
+  <p class="lede">Every December we ask what to get each other. This Christmas, a different question: what does Jesus want for Christmas? And what does He promise to give in return?</p>
+
+  <p class="footnote">Main texts: Matthew 6:33; Psalm 37:4; Matthew 22:37; John 14:15; Matthew 25:40. Scripture quotations are from the King James Version.</p>
+
+  <!-- Opening -->
+  <div class="section-label">Introduction</div>
+  <h2>The odd economics of Christmas.</h2>
+
+  <p>Every December, we become a people of lists. We make lists of what to buy, lists of what we hope to receive, lists of who's been naughty and who's been nice. We walk through crowded stores, scroll through online shops, wrap presents, write cards, and ask the same question over and over again: "What do I get them?"</p>
+
+  <p>We spend quite a bit of time thinking about what other people might like. We try to remember what someone mentioned six months ago. We wonder whether a particular present is thoughtful enough, expensive enough, or perhaps a little too expensive. And then, of course, there is the other side of Christmas: what will we receive? Will somebody remember what we wanted? Will the gift be something we actually need? Will it be something we didn't expect?</p>
+
+  <p>There is something quite interesting about the whole tradition of exchanging gifts. We give something, and we receive something. And although we don't usually say it aloud, we hope that the two sides of the exchange will be reasonably balanced.</p>
+
+  <p>But this morning I want to ask a slightly different question. Not <em>what do we get each other?</em> But <em>what does Jesus want for Christmas?</em></p>
+
+  <p>For some reason, that question sounds almost strange, doesn't it? We spend so much time thinking about what we should give other people that we can easily forget to ask what the One whose birth we are celebrating might actually want.</p>
+
+  <p>We talk about giving gifts to Jesus in a sentimental way. Perhaps we remember the little child in the Christmas pageant who brings a drum. Perhaps we sing about bringing our gifts to the manger. Perhaps we speak about making room for Jesus in our hearts. But let's take the question seriously for a moment.</p>
+
+  <p>Imagine that Jesus were to write a Christmas list. Imagine that He could tell us plainly what He wants from us this Christmas. No guessing. No wondering whether we have chosen the right present. What would be on that list?</p>
+
+  <p>I believe the answer is surprisingly clear when we read the Bible. And it is also rather demanding. But there is another side to this story, and that is what makes it such good news.</p>
+
+  <p>Because Jesus doesn't simply ask us to give. He promises to give in return. In fact, the more closely we examine the Scripture, the more we discover that the Christmas story is itself an extraordinary act of giving. God gave His Son. Jesus gave His life. And now He invites us into a relationship in which we give ourselves to Him and discover that He has far more to give to us than we could ever offer Him.</p>
+
+  <p>So for a moment now, let's not think about what we give each other. Let's think about what we give Him, and what He promises to give back.</p>
+
+  <p>Every gift exchange has two sides. There is what you give, and there is what you receive. So today, let's look at both sides of that exchange.</p>
+
+  <hr class="divider">
+
+  <!-- I -->
+  <div class="section-label">Movement One</div>
+  <h2>What Jesus wants for Christmas.</h2>
+
+  <p>Let's begin with our side of the exchange. If Jesus could ask for anything from us this Christmas, what would it be? The answer is remarkably consistent and comprehensive. The list starts:</p>
+
+  <h3>1. He wants your whole heart.</h3>
+
+  <div class="scripture">
+    <div class="scripture-ref">Matthew 22:37</div>
+    <p>"Thou shalt love the Lord thy God with all thy heart, and with all thy soul, and with all thy mind."</p>
+  </div>
+
+  <p>This is part of a conversation between Jesus and the religious leaders. One of them, a lawyer, asks Him a question: "Master, which is the great commandment in the law?" It is a question about priorities. There were hundreds of commandments and regulations, and the religious leaders had spent considerable time discussing which ones were most important. Which commandment stands above the others?</p>
+
+  <p>Jesus doesn't hesitate. Love God. But notice how He describes that love. With all your heart. With all your soul. With all your mind.</p>
+
+  <p>Jesus doesn't say, "Give God a little of your affection." He doesn't say, "Remember Him when you have some spare time." He doesn't say, "Make sure He has a place in your life." He says the same word three times, and the word is: <em>all</em>.</p>
+
+  <p>And I think this is where we sometimes misunderstand what it means to be a Christian. We are quite comfortable giving Jesus a place in our lives. We give Him a Sabbath morning place, maybe even the whole day. We give Him a Christmas place, past the festivities and presents. We give Him a place at the dinner table at Christmas, in some traditions perhaps a place in the family budget, a tithe, and a place in our conversations, sometimes. But there is a difference between giving someone a place in your life and giving them your life.</p>
+
+  <p>Imagine asking your spouse to accept just a small corner of your affection. You might say: "I really appreciate you. I want you to know that you're important to me. But I'd like to keep most of my life separate from you. I'll give you a little of my time, a little of my attention, and perhaps a little of my heart. But there are certain areas that I would prefer to keep entirely to myself."</p>
+
+  <p>"Now, will you marry me?"</p>
+
+  <p>Would that be a satisfying relationship? I think not. Because love doesn't bargain for a percentage. Love wants the whole heart. And, very simply, that's what Jesus wants.</p>
+
+  <p>He wants to be part of our decisions, not just our prayers. He wants to influence our relationships, not just our religious conversations. He wants to shape our ambitions, our priorities, our attitudes, and the way we treat people when nobody is watching. He wants to be present in the ordinary decisions of Tuesday afternoon, not just in the special moments of Christmas morning.</p>
+
+  <p>And perhaps that is a useful question to ask ourselves: are there areas of my life where I have allowed Jesus to be a guest, but never given Him the keys and a place to keep His toothbrush?</p>
+
+  <p>Perhaps there is a relationship I know I should reconsider. Perhaps there is a habit I know I should abandon. Perhaps there is something I am holding onto because I don't want to surrender control. We can invite Jesus into the house and still keep certain rooms locked. But Jesus doesn't want a room.</p>
+
+  <blockquote>He wants the whole house.</blockquote>
+
+  <h3>2. He wants your obedience, not your ornaments.</h3>
+
+  <div class="scripture">
+    <div class="scripture-ref">John 14:15</div>
+    <p>"If ye love me, keep my commandments."</p>
+  </div>
+
+  <p>And here's the connection. Jesus doesn't separate love from obedience. He doesn't say that obedience is an extra, or a substitute, for love. Nor does He suggest that we earn His love by keeping His commandments. Rather, obedience is the natural expression of genuine love.</p>
+
+  <p>Think about it. If someone tells you they love you, but consistently disregards everything you say, ignores your feelings, and deliberately does the things that hurt you, how meaningful are those words? Go to James, in the New Testament, and learn that love is more than a declaration. It expresses itself in what? In action. And Jesus makes that connection very clear.</p>
+
+  <p>Now, Christmas is a wonderful time for decorations. We hang ornaments. We string lights. We put up the tree. We prepare special meals. We sing carols. And there is nothing inherently wrong with any of that; in fact, I think these are wonderful traditions. But it is entirely possible to give Jesus a beautifully decorated Christmas while withholding the very thing He has asked for.</p>
+
+  <p>We can sing about peace while refusing to make peace with someone. We can sing about forgiveness while keeping a list of everything somebody has done against us. We can sing about generosity while being unwilling to share what we have. We can celebrate the birth of the Prince of Peace while allowing bitterness to occupy our hearts.</p>
+
+  <p>And perhaps the most uncomfortable thing about this is that we can do all of it while feeling quite religious. We can decorate the outside of our lives without allowing Jesus to change what is happening inside.</p>
+
+  <p>So what might obedience look like this Christmas? Perhaps Jesus is asking you to forgive somebody. Not because what they did was acceptable. Not because the hurt wasn't real. But because you have allowed that hurt to become something that is controlling your heart.</p>
+
+  <p>Perhaps He is asking you to tell the truth when a lie would be easier. Perhaps He is asking you to give generously when you would rather hold on to what you have. Perhaps He is asking you to stop participating in a conversation that tears somebody else down. Perhaps He is asking you to humble yourself, admit that you were wrong, and apologise.</p>
+
+  <p>These aren't necessarily dramatic things. Nobody may notice them. There may be no applause, no recognition, and no Christmas card thanking you for doing them. But they matter to the guest of honour. They matter to Jesus.</p>
+
+  <p>Next on the list:</p>
+
+  <h3>3. He wants your mercy toward "the least of these."</h3>
+
+  <div class="scripture">
+    <div class="scripture-ref">Matthew 25:40</div>
+    <p>"Verily I say unto you, Inasmuch as ye have done it unto one of the least of these my brethren, ye have done it unto me."</p>
+  </div>
+
+  <p>This is one of the most astonishing statements Jesus ever made. In this passage, He describes the final judgment. He speaks about people who are hungry, thirsty, strangers, naked, sick, and imprisoned. And He tells us:</p>
+
+  <p>When you feed the hungry, you are feeding Me. When you give drink to the thirsty, you are giving drink to Me. When you welcome the stranger, you are welcoming Me. When you visit the sick and the imprisoned, you are visiting Me.</p>
+
+  <p>The righteous are surprised. They ask when they ever saw the King hungry or thirsty or in need. And His answer is that whatever they did for the least of His brothers and sisters, they did for Him.</p>
+
+  <p>The obvious implication is that Jesus identifies Himself with people who are easily overlooked. People who might not be able to repay us. People who might not have anything to offer us. People who might not even be in a position to say thank you. And He says that when we care for them, we are caring for Him.</p>
+
+  <p>Jesus said He came to fulfil, not to change, so let's see this idea in the Old Testament. Through the prophet Hosea, God had already said:</p>
+
+  <div class="scripture">
+    <div class="scripture-ref">Hosea 6:6</div>
+    <p>"For I desired mercy, and not sacrifice; and the knowledge of God more than burnt offerings."</p>
+  </div>
+
+  <p>Jesus Himself quoted this passage. God has never been impressed by religious performance that leaves the needy untouched.</p>
+
+  <p>We can be very particular about our religious observances, very careful about our traditions, very knowledgeable about Scripture, and yet completely miss the person standing right in front of us who needs help.</p>
+
+  <p>Sometimes the most meaningful gift we can give Jesus doesn't look particularly religious. It might be a meal given to someone who is hungry. It might be a visit to someone who is sick or lonely. It might be an invitation to someone who has nowhere to go for Christmas. It might be taking time to listen to someone who has been ignored by everybody else. It might be helping a family that is struggling financially. It might simply be remembering somebody who has spent the whole year feeling forgotten.</p>
+
+  <p>We spend so much energy buying presents for people who already have everything. And Jesus points us towards people who have almost nothing and says: "Whatever you do for them, you do for Me."</p>
+
+  <p>Now, I wonder whether we sometimes make this more complicated than it needs to be. We look for great opportunities to serve God. We imagine that we need to do something extraordinary: that we must go on a mission trip, or organise a prayer group. But perhaps the opportunities are smaller, and they are abundant all around us. Perhaps it is the neighbour who needs a little help. Perhaps it is somebody in our own family who needs patience, kindness, and understanding.</p>
+
+  <p>We don't always have to travel somewhere to find someone who needs mercy. Sometimes we just have to open our eyes. And if Jesus were writing His Christmas list for you and me, I suspect that some of the items would be very ordinary acts of kindness. Because He takes them personally.</p>
+
+  <h3>4. He wants first place, not a place.</h3>
+
+  <p>There is one more thing I want us to consider. When Satan tempts Jesus with the kingdoms of the world, Jesus responds:</p>
+
+  <div class="scripture">
+    <div class="scripture-ref">Matthew 4:10</div>
+    <p>"Thou shalt worship the Lord thy God, and him only shalt thou serve."</p>
+  </div>
+
+  <p>Him only. Not God and something else. Not God when it is convenient. Not God when everything else has been taken care of. God alone.</p>
+
+  <p>And Paul takes this principle and applies it to the entirety of our lives:</p>
+
+  <div class="scripture">
+    <div class="scripture-ref">Romans 12:1</div>
+    <p>"I beseech you therefore, brethren, by the mercies of God, that ye present your bodies a living sacrifice, holy, acceptable unto God, which is your reasonable service."</p>
+  </div>
+
+  <p>A living sacrifice. What does this expression mean? In the Old Testament, sacrifices were brought to the altar and laid down. But Paul is describing something different. He is describing a life that is continually offered to God.</p>
+
+  <p>Your body. Your time. Your money. Your ambitions. Your plans. Your abilities. Your relationships. Your future. Everything.</p>
+
+  <p>And notice something else about the verse. Paul begins with the words "by the mercies of God." In other words, this surrender is not an attempt to earn God's mercy. It is a response to the mercy He has already shown us. We don't give ourselves to God so that He might love us. We give ourselves to Him because He has loved us.</p>
+
+  <p>And perhaps this is where we need to examine our priorities. We often say that God comes first. But does He? We can tell the order of our priorities by looking at our calendars, our bank statements, and the things that occupy our thoughts. What gets our best attention? What gets our best energy? What determines our decisions? And finally: what are we unwilling to sacrifice?</p>
+
+  <p>It is easy to say that God comes first when there is no conflict. The real test comes when something else competes for that first place. And this is why Jesus doesn't simply ask for a place. He asks for first place.</p>
+
+  <h3>The whole list.</h3>
+
+  <p>We have gone through four wishes. What does Jesus want for Christmas? He wants your heart. He wants your obedience. He wants your mercy. He wants first place. In other words, He wants everything. He wants you.</p>
+
+  <p>And here is where we have to be honest with ourselves. Have we actually given Him that? I, for one, have never done that. Not even close. I had never even thought about it before writing these words.</p>
+
+  <p>We have loved Him with part of our hearts. We have obeyed Him in the easy things. We have shown mercy when it was convenient. And we have given Him first place when nothing more pressing came along.</p>
+
+  <p>Sometimes we have given Him the leftovers. The leftover time. The leftover attention. The leftover energy. We have treated our relationship with Him as something we will attend to once everything else has been taken care of.</p>
+
+  <p>Which means that if the story ended here, we would all be in trouble. If the Christmas gift exchange were only about what we give Jesus, none of us would have much to celebrate.</p>
+
+  <p>But the story doesn't end here. And this is where the story becomes truly wonderful.</p>
+
+  <hr class="divider">
+
+  <!-- II -->
+  <div class="section-label">Movement Two</div>
+  <h2>What Jesus promises to give you.</h2>
+
+  <p>Here is the astonishing grace. The same Jesus who asks for everything promises to give everything back. He is not a taker. He is the most generous Giver in the universe. And He has attached some extraordinary promises to the life we surrender to Him.</p>
+
+  <p>Let's look at two of them.</p>
+
+  <h3>1. Seek first, and all things are added.</h3>
+
+  <div class="scripture">
+    <div class="scripture-ref">Matthew 6:33</div>
+    <p>"But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you."</p>
+  </div>
+
+  <p>This is my favourite verse. I even have it printed on my bank cheques. It is probably one of the most familiar promises in the Bible. But I wonder how often we stop to consider what Jesus is actually saying.</p>
+
+  <p>Let's look at the context. Jesus has been talking to His disciples about anxiety. He speaks about the basic necessities of life: food, drink, clothing, the things that occupy so much of our attention.</p>
+
+  <p>He points to the birds of the air. They don't sow or reap or gather into barns, and yet the heavenly Father feeds them. Then He points to the lilies of the field. They don't labour or spin, and yet even Solomon in all his glory was not dressed like one of them. And Jesus asks a question: are you not much more valuable than they?</p>
+
+  <p>In other words, if God takes care of the birds and the flowers, why would you think He has forgotten about you?</p>
+
+  <p>And then comes the promise. Seek first His kingdom and His righteousness, and all these things will be added to you.</p>
+
+  <p>I want to point to the order of the exchange. You seek first. He adds. You put His kingdom at the top of your list. He takes responsibility for the things you need.</p>
+
+  <p>Now, we need to be careful here. Jesus is not promising that if we become Christians, we will never experience financial difficulty. He is not promising that we will always have everything we want. He is not offering a formula for becoming wealthy. He is speaking about the necessities of life and the care of our heavenly Father.</p>
+
+  <p>There is an enormous difference between having everything we want and trusting that God knows what we need. And sometimes those two things are very different indeed.</p>
+
+  <p>Think about the anxiety we carry. Will I have enough? Will I be able to pay the bills? What will happen next year? Will I find another job? Will my family be okay? What if something goes wrong?</p>
+
+  <p>Some of these concerns are perfectly understandable. Life is uncertain. And sometimes our circumstances are genuinely difficult. But Jesus is asking us to reconsider the order in which we live.</p>
+
+  <p>What if we stopped allowing anxiety about tomorrow to determine how we live today? What if we trusted that our heavenly Father knows what we need? What if we made His kingdom our first priority, rather than something we fit around everything else?</p>
+
+  <p>Notice that Jesus doesn't say we should ignore our responsibilities. He doesn't tell us to stop working, stop planning, or stop caring for our families. He tells us not to make those things the centre of our lives.</p>
+
+  <p>There is a difference between being responsible and being consumed by worry. There is a difference between planning for the future and being controlled by fear of the future.</p>
+
+  <p>And perhaps Christmas is a particularly good time to remember that. Because Christmas can become a season of extraordinary pressure. We feel the need to buy more, prepare more, spend more, and make everything perfect. We can become so concerned about making Christmas wonderful for everybody else that we forget the One whose birth we are celebrating.</p>
+
+  <p>We worry about the presents. We worry about the food. We worry about whether everything will be just right. And Jesus reminds us: your Father knows what you need. Seek first His kingdom. Let everything else find its proper place.</p>
+
+  <p>I particularly like the word <em>first</em> in this passage. Jesus doesn't say, "Seek My kingdom eventually." He doesn't say, "Seek My kingdom when you have finished preparing everything else." He says first.</p>
+
+  <p>Because when God occupies the right place in our lives, everything else begins to find its proper place. Not necessarily an easier place. Not necessarily a more comfortable place. But a proper place. And that changes how we live.</p>
+
+  <h3>2. Delight in Him, and He gives the desires of your heart.</h3>
+
+  <div class="scripture">
+    <div class="scripture-ref">Psalm 37:4</div>
+    <p>"Delight thyself also in the LORD; and he shall give thee the desires of thine heart."</p>
+  </div>
+
+  <p>I love this verse. It is one of the most beautiful promises in all of Scripture. Delight yourself in the Lord, and He will give you the desires of your heart. But again, we need to pay attention to the order.</p>
+
+  <p>The promise isn't: "Tell God what you want, and He will give it to you." It isn't: "Make a list of everything you desire, present it to God, and wait for delivery." The promise is: "Delight yourself in the Lord, and He will give you the desires of your heart."</p>
+
+  <p>Delight comes first.</p>
+
+  <p>Why does that matter? Because delight influences desire.</p>
+
+  <p>Think about the people we love most. When you genuinely love someone, when you treasure them, enjoy their company, and care about what matters to them, something interesting happens. Their interests begin to matter to you. Their happiness becomes important to you. You begin to consider what they would want, not just what you want.</p>
+
+  <p>It doesn't mean you lose your identity. It means that love changes your priorities. And the same principle applies to our relationship with God.</p>
+
+  <p>The more we come to know Him, the more we begin to understand His character. The more we understand His character, the more we learn to trust Him. And the more we trust Him, the more our desires begin to change.</p>
+
+  <p>We begin to want the things He wants for us. We begin to recognise that some things we once desperately wanted might not actually be good for us. We begin to discover that some of the things we previously overlooked are far more valuable than we imagined. Our ambitions change. Our priorities change. Even our definition of happiness begins to change.</p>
+
+  <p>And this is important because we often assume that happiness comes from getting what we want. We think that if we could just have a little more money, a little more recognition, a little more success, a little more security, then we would finally be satisfied.</p>
+
+  <p>But how often does that actually happen? We get what we wanted, and before long we want something else. We reach one milestone and immediately begin pursuing the next. We achieve something we thought would make us happy, only to discover that the happiness doesn't last.</p>
+
+  <p>The problem is not necessarily that we want the wrong things. Sometimes the problem is that we are looking for lasting satisfaction in things that were never designed to provide it.</p>
+
+  <p>And Psalm 37 points us in a different direction. Delight yourself in the Lord. Make Him the source of your joy. Make your relationship with Him the thing you treasure most. And something remarkable happens.</p>
+
+  <p>He doesn't simply give you the things you desire. He begins to shape the desires themselves.</p>
+
+  <p>This is not a promise that God will grant every passing wish. It is a promise that a heart delighting in Him is being transformed. And the more that transformation takes place, the more our desires come into alignment with His purposes.</p>
+
+  <p>Think about a child at Christmas. A young child might have a very particular idea of what would make Christmas wonderful. Perhaps they have been asking for the same toy for months. They are absolutely convinced that this is the one thing they need.</p>
+
+  <p>But a loving parent sees more than the child sees. The parent understands things the child doesn't yet understand. The child sees the present. The parent sees the child.</p>
+
+  <p>And a child who trusts the parent eventually learns something important:</p>
+
+  <blockquote>The greatest security isn't knowing exactly what the gift will be. It is knowing the person who gives it.</blockquote>
+
+  <p>That's what Psalm 37 calls us to take away. We don't have to understand everything God is doing. We don't have to know exactly what tomorrow will bring. We don't have to see how every prayer will be answered. We can delight in Him. We can trust His character. And we can allow Him to shape our desires.</p>
+
+  <h3>3. The exchange completes: everything, plus Him.</h3>
+
+  <p>Now I want to put these two promises side by side.</p>
+
+  <p>Matthew 6:33: seek first, and all things will be added.</p>
+
+  <p>Psalm 37:4: delight in Him, and He will give you the desires of your heart.</p>
+
+  <p>Do you see the pattern? Jesus asks us to put Him first, and He promises to take care of what we need. Jesus asks us to delight in Him, and He promises to shape and fulfil the desires of our hearts.</p>
+
+  <p>But I want to take this one step further, because there is an even greater promise behind both of these passages. Paul writes:</p>
+
+  <div class="scripture">
+    <div class="scripture-ref">Romans 8:32</div>
+    <p>"He that spared not his own Son, but delivered him up for us all, how shall he not with him also freely give us all things?"</p>
+  </div>
+
+  <p>In other words, Paul asks: if God has already given us the greatest gift imaginable, why would we doubt His willingness to give us everything else we truly need?</p>
+
+  <p>But there's a small phrase in that verse that calls for our attention. Two words: "with him."</p>
+
+  <p>God doesn't give us all things instead of Jesus. He gives us all things with Jesus. The gifts never replace the Giver.</p>
+
+  <p>And that is perhaps the deepest answer to the question we started with. What does Jesus want for Christmas? He wants you. And when you give yourself to Him, you discover that He has already given Himself to you. And with Himself, He gives you everything that truly matters.</p>
+
+  <p>Not necessarily everything you imagined. Not necessarily everything you asked for. Not necessarily a life without difficulty, disappointment, or suffering.</p>
+
+  <p>But, at the same time, something far greater.</p>
+
+  <p>You receive His presence. You receive His forgiveness. You receive His peace. You receive His guidance. You receive the assurance that you are loved by the Creator of the universe. And you receive the promise that nothing can separate you from His love.</p>
+
+  <p>I think sometimes we get so focused on the things God might give us that we forget the greatest thing He has already given us.</p>
+
+  <p>We ask for better circumstances. He offers us His presence. We ask for certainty about tomorrow. He offers us the assurance that He will be there. We ask for a life without difficulties. He promises never to abandon us in the middle of them. We ask for things that might make us happy for a season. He offers us something that lasts for eternity.</p>
+
+  <p>And that changes the entire meaning of the gift exchange.</p>
+
+  <blockquote>The greatest gift isn't the "all things." The greatest gift is the Giver.</blockquote>
+
+  <hr class="divider">
+
+  <!-- Conclusion -->
+  <div class="section-label">Conclusion</div>
+  <h2>Open your gift by giving yours.</h2>
+
+  <p>So let's return to where we started. Christmas. The lists. The presents. The giving and receiving. And that rather unusual question: what does Jesus want for Christmas?</p>
+
+  <p>I think we have our answer. He wants your heart. He wants your obedience. He wants your mercy. He wants first place in your life. He wants you.</p>
+
+  <p>And perhaps as we consider that, we should remember something important. Jesus isn't asking us to give Him something He needs. He isn't sitting in heaven waiting for us to make His life better. He doesn't need our money. He doesn't need our possessions. He doesn't need our religious performances. He is the Creator. Everything already belongs to Him.</p>
+
+  <p>What He wants is a relationship with us. He wants us to love Him freely. He wants us to trust Him. He wants us to walk with Him. He wants us to discover that the life He offers is better than the life we would build for ourselves without Him.</p>
+
+  <p>And He has already demonstrated how much He wants that relationship.</p>
+
+  <p>Because the Christmas story itself is about a gift. God didn't wait for humanity to become worthy of His generosity. He didn't wait for us to get everything right. He didn't wait for us to sort out our lives, overcome our weaknesses, or become the people we ought to be. He didn't wait. He gave.</p>
+
+  <p>Why? Because He wanted us.</p>
+
+  <p>Not a polished version of us. Not a version of us that had already solved every problem. Not a version of us that had never made a mistake. He wanted us. And He was willing to give everything to make that relationship possible.</p>
+
+  <p>Now, some questions I'm asking myself:</p>
+
+  <p>Have I given Him my heart? Is there something I know He is asking me to change? Is there somebody I need to forgive? Is there somebody I need to help? Is there something I am placing above Him? Is there a part of my life that I have been unwilling to surrender?</p>
+
+  <p>And perhaps, just as importantly, we should ask ourselves another question: do I really believe His promises?</p>
+
+  <p>Do I believe that if I seek His kingdom first, He will take care of what I need? Do I believe that if I delight myself in Him, He can reshape my desires and give me something far better than the things I have been chasing? Do I believe that God will not abandon me?</p>
+
+  <p>Because that is what this exchange is ultimately about.</p>
+
+  <p>It is not a transaction. It is not a bargain. It is not a way of persuading God to give us what we want. It is a relationship of love. We give ourselves to the One who first gave Himself for us. And in that relationship, we discover that we have not lost anything worth keeping. We have gained everything worth having.</p>
+
+  <div class="principle">
+    <div class="section-label">This Christmas</div>
+    <p>When you look at the presents under the tree, remember the greatest gift. When you think about what you are giving to others, remember what Jesus has given to you. And when you think about what Jesus might want from you, remember that He is not asking for your presents. He is asking for you.</p>
+    <p><strong>Give Him your heart. Give Him your obedience. Give Him your mercy. Give Him first place. And then trust Him with everything else.</strong></p>
+    <p>He has already given us the greatest gift. And He invites us to discover the joy of living with the Giver at the centre of our lives.</p>
+  </div>
+
+  <div class="tags">
+    <span class="tag">Sermon</span>
+    <span class="tag">Christmas</span>
+    <span class="tag">Discipleship</span>
+    <span class="tag">Matthew 6:33</span>
+    <span class="tag">Psalm 37:4</span>
+  </div>
+
+  <footer>
+    <span>© Jakub Szczybura</span>
+    <a href="/faith">← Faith &amp; Reflection</a>
+  </footer>
+
+</div>
+</body>
+</html>
