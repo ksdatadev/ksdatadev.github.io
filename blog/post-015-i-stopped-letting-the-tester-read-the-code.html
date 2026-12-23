@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Stopped Letting the Tester Read the Code: Lessons From an AI Software Factory — Jakub Szczybura</title>
+  <meta name="description" content="In my AI software factory, agents tested each other's work and still missed what broke. The fix: a tester that never sees the code." />
+  <link rel="canonical" href="https://technologyincontext.com/blog/post-015-i-stopped-letting-the-tester-read-the-code.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Technology in Context" />
+  <meta property="og:title" content="I Stopped Letting the Tester Read the Code: Lessons From an AI Software Factory" />
+  <meta property="og:description" content="In my AI software factory, agents tested each other's work and still missed what broke. The fix: a tester that never sees the code." />
+  <meta property="og:url" content="https://technologyincontext.com/blog/post-015-i-stopped-letting-the-tester-read-the-code.html" />
+  <meta property="og:image" content="https://technologyincontext.com/images/writing.jpg" />
+  <meta property="article:published_time" content="2026-12-23" />
+  <meta property="article:author" content="Jakub Szczybura" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Jost:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&display=swap" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-serif);
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.8;
+      font-size: 18px;
+      padding: 0 0 6rem;
+    }
+
+    .container { max-width: 660px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .post-meta {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--color-faint);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: normal;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .lede {
+      font-size: 20px;
+      color: var(--color-muted);
+      line-height: 1.6;
+      margin-bottom: 3rem;
+      font-style: italic;
+      border-bottom: 0.5px solid var(--color-border);
+      padding-bottom: 2rem;
+    }
+
+    .section-label {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-faint);
+      margin-bottom: 0.75rem;
+      margin-top: 3rem;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: normal;
+      margin-bottom: 1.25rem;
+      color: var(--color-text);
+    }
+
+    p { margin-bottom: 1.4rem; }
+    p:last-child { margin-bottom: 0; }
+    em { font-style: italic; }
+    strong { font-weight: 600; }
+
+    blockquote {
+      border-left: 2px solid var(--color-text);
+      margin: 2.5rem 0;
+      padding: 0.25rem 0 0.25rem 1.5rem;
+      font-size: 20px;
+      font-style: italic;
+      color: var(--color-text);
+      line-height: 1.5;
+    }
+
+    .insight {
+      background: var(--color-tag-bg);
+      border-radius: 8px;
+      padding: 1.5rem 1.75rem;
+      margin: 2.5rem 0;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--color-text);
+    }
+
+    ul.plain { margin: 0 0 1.4rem 1.25rem; }
+    ul.plain li { margin-bottom: 0.75rem; }
+
+    hr.divider {
+      border: none;
+      border-top: 0.5px solid var(--color-border);
+      margin: 3rem 0;
+    }
+
+    .principle {
+      background: var(--color-tag-bg);
+      border-radius: 8px;
+      padding: 1.75rem 2rem;
+      margin-top: 3rem;
+    }
+    .principle .section-label { margin-top: 0; }
+    .principle p {
+      font-size: 17px;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+      color: var(--color-text);
+    }
+    .principle p:last-child { margin-bottom: 0; }
+    .principle strong { font-style: italic; font-weight: normal; }
+
+    .tags {
+      margin-top: 2rem;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--font-sans);
+    }
+
+    .tag {
+      font-size: 12px;
+      color: var(--color-muted);
+      background: var(--color-tag-bg);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    footer {
+      margin-top: 5rem;
+      padding-top: 2rem;
+      border-top: 0.5px solid var(--color-border);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--color-faint);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    footer a { color: var(--color-muted); text-decoration: none; }
+    footer a:hover { color: var(--color-text); }
+    .step-list { list-style: none; counter-reset: steps; margin: 1.25rem 0 1.75rem; }
+    .step-list li {
+      counter-increment: steps;
+      padding: 0.75rem 0 0.75rem 2.5rem;
+      position: relative;
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--color-muted);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .step-list li:last-child { border-bottom: none; }
+    .step-list li strong { color: var(--color-text); font-weight: 600; }
+    .step-list li::before {
+      content: counter(steps);
+      position: absolute;
+      left: 0;
+      top: 0.8rem;
+      font-family: var(--font-display);
+      font-size: 20px;
+      line-height: 1.4;
+      color: var(--color-accent-border);
+    }
+
+    .figure { margin: 2rem 0 2.25rem; }
+    .figure img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); }
+    .figure figcaption {
+      margin-top: 0.6rem;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--color-faint);
+    }
+
+    .article a { color: var(--color-accent-border); text-underline-offset: 3px; }
+
+    h3 {
+      font-size: 22px;
+      line-height: 1.3;
+      margin: 2.5rem 0 1rem;
+      color: var(--color-text);
+    }
+    h3 .step-no {
+      display: inline-block;
+      min-width: 1.4em;
+      color: var(--color-accent-border);
+    }
+
+    .sources { margin-top: 3rem; }
+    .sources ul { margin: 0.5rem 0 0 1.1rem; }
+    .sources li { font-size: 14.5px; line-height: 1.6; color: var(--color-muted); margin-bottom: 0.35rem; }
+
+  </style>
+</head>
+<body>
+<script src="/nav.js"></script>
+<div class="container article">
+
+  <div class="post-meta">December 2026 &nbsp;·&nbsp; 4 min read</div>
+  <h1>I Stopped Letting the Tester Read the Code</h1>
+  <p class="lede">A wall of green tests from my AI software factory looked like proof. It was one set of assumptions, checked twice.</p>
+
+  <div class="section-label">The brief</div>
+  <p>I built an AI software factory. Tickets go in and software comes out. In between, several AI agents check one another’s work. They have the authority to question results, and they deliberately try to break what the others have made.</p>
+  <p>On paper, that covers it. If one agent makes a mistake, another is there to catch it.</p>
+
+  <div class="section-label">The floor</div>
+  <p>The tests ran fine, and then things broke on publishing.</p>
+  <p>Some failures were small. A button was supposed to change colour after it was clicked. It didn’t, and nothing in the factory objected.</p>
+  <p>One was bigger. A user story asked for a way to trigger a reference check manually, from any screen. The system already ran that check automatically whenever someone opened a person’s record. The factory delivered the manual trigger and removed the automatic one. The story asked for an addition, and we got a replacement.</p>
+  <p>No agent caught it. I did.</p>
+
+  <div class="section-label">The reframe</div>
+  <p>It looked like independent checking, but it was actually one set of assumptions, checked twice.</p>
+  <p>A tester that reads the code learns what the builder was thinking. It sees a click handler and tests that the handler runs. It has little reason to ask whether the person clicking would notice anything. If the builder forgot a case, the code contains no trace of it, so nothing prompts the tester to look.</p>
+  <p>So I took the code away. The tester could no longer read it. It could only use the software, the way a user would.</p>
+  <blockquote>That was the biggest single improvement in the whole build.</blockquote>
+  <p>Testing software without looking inside it is decades old. Agents make it matter more, because an agent can write hundreds of passing tests that all share one blind spot, and a wall of green looks like proof.</p>
+  <p>Would the blind tester have caught the missing reference check? It wasn’t running at the time, so I can’t say for certain. I doubt it. Given that ticket, it would have opened a few screens, triggered the check by hand and passed the work. The ticket never mentioned the automatic check, and that check had no test of its own. From inside the factory, nothing was wrong.</p>
+  <p>I caught it because I remembered what the software used to do. No agent had that job.</p>
+
+  <div class="section-label">The build</div>
+  <p>Those two failures need different fixes.</p>
+  <ol class="step-list">
+    <li><strong>The tester never sees the code.</strong> It gets the requirement and the running software. This catches work that is correct on the inside and broken for the person using it.</li>
+    <li><strong>The factory keeps a record of what the software already does.</strong> Every release is checked against that record as well as against the ticket. A behaviour with no test goes into the record before anyone changes the code around it.</li>
+    <li><strong>Removing a behaviour needs permission.</strong> If something in the record stops working and the ticket didn’t ask for that, the release stops and a person decides.</li>
+  </ol>
+  <p>The second rule is the expensive one. A ticket describes a change and assumes everything else stays. An experienced developer usually fills in that assumption, or asks. An agent may do neither, so the assumption has to be written down.</p>
+  <p>There is a limit to my own evidence. I know about the reference check because I noticed it. I can’t count the ones I didn’t notice. That is the case for the record: my memory was the last safeguard, and it won’t scale with the number of tickets.</p>
+
+  <div class="principle">
+    <div class="section-label">The principle</div>
+    <p><strong>The tester should know nothing about the code and everything about what the software did yesterday.</strong></p>
+    <p>You can take a person out of the loop once you have written down what that person knows. Until then, the person is part of the factory, whether or not they appear on the diagram.</p>
+  </div>
+
+  <div class="tags">
+    <span class="tag">AI software factory</span>
+    <span class="tag">AI agents</span>
+    <span class="tag">Software testing</span>
+  </div>
+
+  <footer>
+    <span>© Jakub Szczybura</span>
+    <a href="/blog">All posts →</a>
+  </footer>
+
+</div>
+</body>
+</html>
